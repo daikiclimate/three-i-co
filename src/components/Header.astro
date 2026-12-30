@@ -63,35 +63,44 @@ const { currentPath = '/' } = Astro.props;
       </button>
     </div>
   </div>
+</header>
 
-  <div class="mobile-drawer" id="mobile-drawer" hidden>
-    <div class="mobile-drawer-inner container">
-      <p class="mobile-drawer-label">MENU</p>
-      <ul class="mobile-nav-list">
-        {
-          navItems.map((item) => (
+<div class="mobile-drawer" id="mobile-drawer" hidden>
+  <div class="mobile-drawer-inner container">
+    <p class="mobile-drawer-label">MENU</p>
+    <ul class="mobile-nav-list">
+      {
+        navItems.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+          return (
             <li>
-              <a href={item.href} class="mobile-nav-link">
+              <a
+                href={item.href}
+                class:list={['mobile-nav-link', { 'is-active': isActive }]}
+              >
                 <span class="mobile-nav-en">{item.en}</span>
                 <span class="mobile-nav-jp">{item.label}</span>
               </a>
             </li>
-          ))
-        }
-      </ul>
-      <div class="mobile-drawer-contact">
-        <p class="mobile-contact-caption">お車の査定・ご相談はお気軽に</p>
-        <a href={siteConfig.phoneHref} class="mobile-phone">
-          TEL {siteConfig.phoneDisplay}
-        </a>
-        <p class="mobile-email">MAIL：{siteConfig.email}</p>
-        <a href="/contact/" class="btn btn-primary mobile-cta-btn">
-          査定・お問合せ案内を見る
-        </a>
-      </div>
+          );
+        })
+      }
+    </ul>
+    <div class="mobile-drawer-contact">
+      <p class="mobile-contact-caption">お車の査定・ご相談はお気軽に</p>
+      <a href={siteConfig.phoneHref} class="mobile-phone">
+        TEL {siteConfig.phoneDisplay}
+      </a>
+      <p class="mobile-email">MAIL：{siteConfig.email}</p>
+      <a href="/contact/" class="btn btn-primary mobile-cta-btn">
+        査定・お問合せ案内を見る
+      </a>
     </div>
   </div>
-</header>
+</div>
 
 <script>
   const toggle = document.getElementById('menu-toggle');
@@ -100,6 +109,7 @@ const { currentPath = '/' } = Astro.props;
   if (toggle && drawer) {
     const closeDrawer = () => {
       toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'メニューを開く');
       toggle.classList.remove('is-open');
       drawer.setAttribute('hidden', '');
       document.body.style.overflow = '';
@@ -111,6 +121,7 @@ const { currentPath = '/' } = Astro.props;
         closeDrawer();
       } else {
         toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'メニューを閉じる');
         toggle.classList.add('is-open');
         drawer.removeAttribute('hidden');
         document.body.style.overflow = 'hidden';
@@ -126,6 +137,12 @@ const { currentPath = '/' } = Astro.props;
         closeDrawer();
       }
     });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1100 && toggle.getAttribute('aria-expanded') === 'true') {
+        closeDrawer();
+      }
+    });
   }
 </script>
 
@@ -135,9 +152,9 @@ const { currentPath = '/' } = Astro.props;
     top: 0;
     left: 0;
     right: 0;
-    z-index: 50;
+    z-index: 60;
     height: var(--header-height);
-    background-color: rgba(255, 255, 255, 0.92);
+    background-color: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
@@ -154,19 +171,22 @@ const { currentPath = '/' } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    flex-shrink: 0;
+    min-width: 0;
+    flex-shrink: 1;
   }
 
   .brand-logo {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     object-fit: contain;
+    flex-shrink: 0;
   }
 
   .brand-text {
     display: flex;
     flex-direction: column;
     line-height: 1.15;
+    min-width: 0;
   }
 
   .brand-en {
@@ -175,12 +195,16 @@ const { currentPath = '/' } = Astro.props;
     font-weight: 800;
     color: var(--brand-navy);
     letter-spacing: 0.02em;
+    white-space: nowrap;
   }
 
   .brand-jp {
     font-size: 0.72rem;
     font-weight: 500;
     color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .desktop-nav {
@@ -301,10 +325,17 @@ const { currentPath = '/' } = Astro.props;
     left: 0;
     right: 0;
     bottom: 0;
+    z-index: 55;
+    height: calc(100dvh - var(--header-height));
     background-color: #ffffff;
     overflow-y: auto;
-    padding-block: 2rem 3rem;
+    -webkit-overflow-scrolling: touch;
+    padding-block: 1.75rem 3rem;
     border-top: 1px solid var(--border);
+  }
+
+  .mobile-drawer[hidden] {
+    display: none !important;
   }
 
   .mobile-drawer-label {
@@ -326,6 +357,10 @@ const { currentPath = '/' } = Astro.props;
     justify-content: space-between;
     padding: 0.95rem 0.25rem;
     border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-nav-link.is-active .mobile-nav-jp {
+    color: var(--brand-blue);
   }
 
   .mobile-nav-en {
@@ -375,7 +410,7 @@ const { currentPath = '/' } = Astro.props;
     width: 100%;
   }
 
-  @media (max-width: 1040px) {
+  @media (max-width: 1100px) {
     .desktop-nav {
       display: none;
     }
@@ -388,6 +423,19 @@ const { currentPath = '/' } = Astro.props;
   @media (max-width: 520px) {
     .header-cta {
       display: none;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+    }
+
+    .brand-en {
+      font-size: 0.95rem;
+    }
+
+    .brand-jp {
+      font-size: 0.68rem;
     }
   }
 </style>
