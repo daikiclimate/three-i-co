@@ -1,0 +1,377 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+
+import signImg from '../assets/images/white-base-sign.jpg';
+import logoImg from '../assets/images/white-base-logo.jpg';
+import range1Img from '../assets/images/white-base-range1.jpg';
+import range2Img from '../assets/images/white-base-range2.jpg';
+import pad1Img from '../assets/images/white-base-pad-01.jpg';
+import pad2Img from '../assets/images/white-base-pad-02.jpg';
+import fac1Img from '../assets/images/white-base-facility-01.jpg';
+import fac2Img from '../assets/images/white-base-facility-02.jpg';
+import fac3Img from '../assets/images/white-base-facility-03.jpg';
+import securityImg from '../assets/images/white-base-security.jpg';
+import sq1Img from '../assets/images/white-base-square-01.jpg';
+import sq2Img from '../assets/images/white-base-square-02.jpg';
+import sq3Img from '../assets/images/white-base-square-03.jpg';
+import sq4Img from '../assets/images/white-base-square-04.jpg';
+
+const galleryImages = [
+  { src: fac1Img, alt: 'WHITE BASE 施設内観 1' },
+  { src: fac2Img, alt: 'WHITE BASE 施設内観 2' },
+  { src: fac3Img, alt: 'WHITE BASE 施設内観 3' },
+  { src: sq1Img, alt: 'WHITE BASE 設備・空間 1' },
+  { src: sq2Img, alt: 'WHITE BASE 設備・空間 2' },
+  { src: sq3Img, alt: 'WHITE BASE 設備・空間 3' },
+  { src: sq4Img, alt: 'WHITE BASE 設備・空間 4' },
+];
+---
+
+<BaseLayout
+  title="WHITE BASE（完全会員制 室内ゴルフ練習場） | 株式会社スリーアイカンパニー"
+  description="株式会社スリーアイカンパニーが運営する完全会員制の室内ゴルフ練習場「WHITE BASE（ホワイトベース）」。GCクワット・Golfboy完備、シミュレーションゴルフ対応。春日部市緑町4-3-11。"
+  currentPath="/white-base/"
+  breadcrumbs={[
+    { name: 'ホーム', path: '/' },
+    { name: 'WHITE BASE', path: '/white-base/' },
+  ]}
+>
+  <section class="page-hero">
+    <Image src={signImg} alt="" width={1600} quality={80} class="page-hero-bg" />
+    <div class="container page-hero-inner">
+      <span class="eyebrow">Indoor Golf Facility</span>
+      <h1 class="page-hero-title">WHITE BASE（ホワイトベース）</h1>
+      <p class="page-hero-sub">
+        株式会社スリーアイカンパニーが運営する完全会員制の室内ゴルフ練習場です。
+      </p>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="section">
+    <div class="container">
+      <div class="wb-intro-grid">
+        <div class="wb-sign-wrap card">
+          <Image src={signImg} alt="WHITE BASE サイン" width={900} quality={84} />
+        </div>
+
+        <div class="wb-intro-copy">
+          <span class="eyebrow">About WHITE BASE</span>
+          <h2 class="section-title">
+            データ分析とスイング確認、<br />
+            シミュレーションゴルフを快適に。
+          </h2>
+          <p class="section-lead">
+            ホワイトベースは株式会社スリーアイカンパニーが運営する完全会員制の室内ゴルフ練習場です。
+          </p>
+          <ul class="wb-features">
+            <li>『GCクワット（GCQuad）』でクラブ・ボールデータを詳細に確認</li>
+            <li>『Golfboy』でスイング動画を前方のパッドからリアルタイム確認</li>
+            <li>コースを選んでシミュレーションゴルフを楽しむことも可能</li>
+            <li>パター練習用マットも完備</li>
+          </ul>
+        </div>
+
+        <div class="wb-logo-wrap card">
+          <Image src={logoImg} alt="WHITE BASE ゴルファーロゴ" width={600} quality={84} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ranges -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Practice Bays</span>
+        <h2 class="section-title">2つの専用レンジと計測環境</h2>
+      </div>
+
+      <div class="ranges-grid">
+        <article class="card range-card">
+          <Image src={range1Img} alt="NO1・レンジ" width={900} quality={84} class="range-img" />
+          <div class="range-body">
+            <span class="range-tag">BAY 01</span>
+            <h3>NO1・レンジ</h3>
+            <p>
+              正面のスクリーンに向けてショットします。スクリーンにボール軌道、前方のモニターに詳細なデータが映し出されます。
+            </p>
+          </div>
+        </article>
+
+        <article class="card range-card">
+          <Image src={range2Img} alt="NO2・レンジ" width={900} quality={84} class="range-img" />
+          <div class="range-body">
+            <span class="range-tag">BAY 02</span>
+            <h3>NO2・レンジ</h3>
+            <p>
+              的に向けてショットします。前方のモニターにボール軌道や詳細なデータが映し出されます。
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="pads-grid">
+        <div class="card pad-card">
+          <Image src={pad1Img} alt="前方パッドのスイング動画確認" width={800} quality={82} />
+        </div>
+        <div class="card pad-card">
+          <Image src={pad2Img} alt="パター練習用マット" width={800} quality={82} />
+        </div>
+      </div>
+      <p class="pads-caption">
+        両方のレンジで前方のパッドにスイング動画が映し出されます。パター練習用のマットもご用意しています。
+      </p>
+    </div>
+  </section>
+
+  <!-- Facility & Security -->
+  <section class="section">
+    <div class="container">
+      <div class="facility-info-grid">
+        <div class="card facility-detail-card">
+          <span class="eyebrow">Information</span>
+          <h2 class="section-title">施設案内・ご利用情報</h2>
+          <p class="section-lead">
+            監視カメラも作動しており、安心・安全にご利用いただけます。
+          </p>
+          <dl class="wb-dl">
+            <div>
+              <dt>所在地</dt>
+              <dd>{siteConfig.whiteBaseAddress}（株式会社スリーアイカンパニー隣）</dd>
+            </div>
+            <div>
+              <dt>利用形態</dt>
+              <dd>完全会員制</dd>
+            </div>
+            <div>
+              <dt>決済方法</dt>
+              <dd>PayPay</dd>
+            </div>
+            <div>
+              <dt>セキュリティ</dt>
+              <dd>監視カメラ常時作動</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card security-img-card">
+          <Image src={securityImg} alt="WHITE BASE 安心のセキュリティ環境" width={750} quality={82} />
+        </div>
+      </div>
+
+      <div class="gallery-section">
+        <h3 class="gallery-title">施設ギャラリー</h3>
+        <div class="gallery-grid">
+          {
+            galleryImages.map((img) => (
+              <div class="card gallery-item">
+                <Image src={img.src} alt={img.alt} width={640} quality={80} class="gallery-img" />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="back-row">
+        <a href="/" class="btn btn-cyan">ホームに戻る</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wb-intro-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.25fr 0.85fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .wb-sign-wrap,
+  .wb-logo-wrap {
+    overflow: hidden;
+  }
+
+  .wb-features {
+    margin-top: 1.35rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .wb-features li {
+    position: relative;
+    padding-left: 1.25rem;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .wb-features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-green);
+  }
+
+  .ranges-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .range-card {
+    overflow: hidden;
+  }
+
+  .range-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .range-body {
+    padding: 1.45rem;
+  }
+
+  .range-tag {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--accent-green-strong);
+  }
+
+  .range-body h3 {
+    margin-top: 0.35rem;
+    font-size: 1.2rem;
+    color: var(--brand-navy);
+  }
+
+  .range-body p {
+    margin-top: 0.55rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .pads-grid {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .pad-card {
+    overflow: hidden;
+  }
+
+  .pad-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .pads-caption {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--brand-navy);
+  }
+
+  .facility-info-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .facility-detail-card {
+    padding: 1.85rem;
+  }
+
+  .wb-dl {
+    margin-top: 1.35rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .wb-dl div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    gap: 0.75rem;
+  }
+
+  .wb-dl dt {
+    font-weight: 700;
+    color: var(--brand-navy);
+    font-size: 0.9rem;
+  }
+
+  .wb-dl dd {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+
+  .security-img-card {
+    overflow: hidden;
+  }
+
+  .gallery-section {
+    margin-top: 3rem;
+  }
+
+  .gallery-title {
+    font-size: 1.25rem;
+    color: var(--brand-navy);
+    margin-bottom: 1.25rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+  }
+
+  .gallery-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .back-row {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    .wb-intro-grid,
+    .facility-info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .ranges-grid,
+    .pads-grid,
+    .wb-dl div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment / OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Local Ameba Ownd raw archive (assets are organized in src/assets/images and public/)
+replica/

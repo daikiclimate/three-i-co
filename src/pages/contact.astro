@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contactFields, siteConfig } from '../data/site';
+
+import bannerThreeCars from '../assets/images/banner-three-cars.jpg';
+import qrContact from '../assets/images/qr-contact.jpg';
+
+const mailTemplate = `住所（都道府県・市区町村）：
+お名前：
+車名：
+車両の状態：
+返信方法（メール・電話・FAX等）：
+走行距離（分かれば）：
+その他：`;
+
+const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent('【査定依頼・お問合せ】株式会社スリーアイカンパニー')}&body=${encodeURIComponent(mailTemplate)}`;
+---
+
+<BaseLayout
+  title="お問合せ・査定ご依頼 | 株式会社スリーアイカンパニー"
+  description="中古車・事故車・不動車の査定ご依頼、お問合せ窓口のご案内。メールアドレス three.i.co@gmail.com、電話 048-797-8663。"
+  currentPath="/contact/"
+  showContactCTA={false}
+  breadcrumbs={[
+    { name: 'ホーム', path: '/' },
+    { name: 'お問合せ', path: '/contact/' },
+  ]}
+>
+  <section class="page-hero">
+    <Image src={bannerThreeCars} alt="" width={1600} quality={80} class="page-hero-bg" />
+    <div class="container page-hero-inner">
+      <span class="eyebrow">Contact</span>
+      <h1 class="page-hero-title">お問合せ・査定ご依頼</h1>
+      <p class="page-hero-sub">
+        お車の査定依頼を随時受け付けております。下記項目をご連絡ください。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card contact-top-card">
+        <div class="contact-main">
+          <span class="eyebrow">Mail &amp; Tel</span>
+          <h2 class="contact-heading">お問合せ窓口</h2>
+          <p class="contact-email-row">
+            <span>メールアドレス：</span>
+            <a href={mailtoHref} class="email-big">{siteConfig.email}</a>
+          </p>
+          <p class="contact-tel-row">
+            <span>電話番号：</span>
+            <a href={siteConfig.phoneHref} class="tel-big">{siteConfig.phoneDisplay}</a>
+          </p>
+          <div class="contact-btns">
+            <a href={mailtoHref} class="btn btn-primary">メールソフトを起動して査定依頼する</a>
+            <button type="button" class="btn btn-cyan" id="copy-template-btn">
+              入力テンプレートをコピー
+            </button>
+          </div>
+          <p class="copy-status" id="copy-status" aria-live="polite"></p>
+        </div>
+
+        <div class="contact-qr">
+          <Image
+            src={qrContact}
+            alt="お問合せメール作成用QRコード"
+            width={480}
+            class="qr-contact-img"
+          />
+        </div>
+      </div>
+
+      <div class="card template-card">
+        <h2 class="template-title">お問合せ・査定時にお知らせいただきたい内容</h2>
+        <p class="template-lead">
+          お問合せは車の査定依頼を受け付けております。以下の内容をお知らせいただくとご案内がスムーズです。
+        </p>
+
+        <dl class="fields-dl">
+          {
+            contactFields.map((f) => (
+              <div class="field-row">
+                <dt>{f.label}</dt>
+                <dd>{f.note || 'ご記入ください'}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="tip-box">
+          <p class="tip-title">査定が早くなる情報</p>
+          <ul>
+            <li>※ 走行距離</li>
+            <li>※ 車検証のコピー</li>
+            <li>※ 事故車の場合、車両のお写真</li>
+          </ul>
+          <p class="no-sales">＊＊＊ セールスなどのご連絡は受付けておりません ＊＊＊</p>
+        </div>
+      </div>
+
+      <div class="banner-box card">
+        <Image src={bannerThreeCars} alt="株式会社スリーアイカンパニー" width={1200} quality={84} />
+      </div>
+
+      <div class="back-row">
+        <a href="/" class="btn btn-cyan">ホームに戻る</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ mailTemplate }}>
+  const btn = document.getElementById('copy-template-btn');
+  const status = document.getElementById('copy-status');
+  if (btn && status) {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(mailTemplate);
+        status.textContent = 'メール用テンプレートをクリップボードにコピーしました。';
+      } catch {
+        status.textContent = 'コピーに失敗しました。手動で項目をご入力ください。';
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact-top-card {
+    padding: 1.85rem;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .contact-heading {
+    margin-top: 0.45rem;
+    font-size: 1.3rem;
+    color: var(--brand-navy);
+  }
+
+  .contact-email-row,
+  .contact-tel-row {
+    margin-top: 0.85rem;
+    font-size: 0.96rem;
+  }
+
+  .email-big,
+  .tel-big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.18rem;
+    color: var(--brand-blue);
+    word-break: break-all;
+  }
+
+  .contact-btns {
+    margin-top: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .copy-status {
+    margin-top: 0.65rem;
+    min-height: 1.3em;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--accent-green-strong);
+  }
+
+  .qr-contact-img {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .template-card {
+    margin-top: 1.75rem;
+    padding: 1.85rem;
+  }
+
+  .template-title {
+    font-size: 1.2rem;
+    color: var(--brand-navy);
+  }
+
+  .template-lead {
+    margin-top: 0.55rem;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+
+  .fields-dl {
+    margin-top: 1.35rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .field-row dt {
+    padding: 0.95rem 1rem;
+    background-color: var(--bg-subtle);
+    font-weight: 700;
+    color: var(--brand-navy);
+    font-size: 0.92rem;
+  }
+
+  .field-row dd {
+    margin: 0;
+    padding: 0.95rem 1rem;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .tip-box {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-mint);
+    border: 1px solid rgba(35, 179, 25, 0.25);
+  }
+
+  .tip-title {
+    font-weight: 700;
+    color: var(--accent-green-strong);
+    margin-bottom: 0.5rem;
+  }
+
+  .tip-box li {
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .no-sales {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .banner-box {
+    margin-top: 2rem;
+    overflow: hidden;
+  }
+
+  .back-row {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .contact-top-card,
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+
+    .field-row dt {
+      padding-bottom: 0.35rem;
+    }
+
+    .field-row dd {
+      padding-top: 0.35rem;
+    }
+  }
+</style>

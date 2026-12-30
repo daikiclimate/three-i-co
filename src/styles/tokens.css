@@ -1,0 +1,40 @@
+:root {
+  /* Light & friendly palette inherited from three.i.company Ameba Ownd */
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f4f8fc;
+  --bg-mint: #f2faf1;
+  --surface-dark: #10164a;
+  --surface-dark-2: #18226b;
+
+  --text: #262c36;
+  --text-muted: #586374;
+  --text-on-dark: #f8fafc;
+  --text-muted-on-dark: #cbd5e1;
+
+  /* Brand accents from original site (#1727b3, #141a6b, #22d3e3, #23b319) */
+  --brand-blue: #1727b3;
+  --brand-navy: #141a6b;
+  --accent-cyan: #22d3e3;
+  --accent-cyan-strong: #0891b2;
+  --accent-green: #23b319;
+  --accent-green-strong: #1a8a12;
+  --accent-link: #0f766e;
+
+  --border: #e2e8f0;
+  --border-cyan: rgba(34, 211, 227, 0.55);
+  --border-dark: rgba(255, 255, 255, 0.16);
+  --card-shadow: 0 12px 32px rgba(20, 26, 107, 0.06);
+  --card-shadow-hover: 0 18px 40px rgba(20, 26, 107, 0.11);
+
+  --font-sans: 'Noto Sans JP', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --container-max: 1140px;
+  --container-narrow: 840px;
+  --header-height: 76px;
+  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { omuraProfile, siteConfig } from '../data/site';
+
+import mainImg from '../assets/images/omura-main.jpg';
+import play1Img from '../assets/images/omura-play-01.jpg';
+import play2Img from '../assets/images/omura-play-02.jpg';
+import portraitImg from '../assets/images/omura-portrait.jpg';
+import squareImg from '../assets/images/omura-square.jpg';
+import actionImg from '../assets/images/omura-action.jpg';
+import wbLogoImg from '../assets/images/white-base-logo.jpg';
+---
+
+<BaseLayout
+  title="大村みなみプロを応援します！ | 株式会社スリーアイカンパニー"
+  description="株式会社スリーアイカンパニーは2026年4月より大村みなみプロとスポンサー契約を締結いたしました。JLPGAプロテスト合格に向けた挑戦を応援しています。"
+  currentPath="/omura-minami/"
+  breadcrumbs={[
+    { name: 'ホーム', path: '/' },
+    { name: '大村みなみプロを応援します！', path: '/omura-minami/' },
+  ]}
+>
+  <section class="page-hero">
+    <Image src={mainImg} alt="" width={1600} quality={80} class="page-hero-bg hero-top" />
+    <div class="container page-hero-inner">
+      <span class="eyebrow">Official Sponsor</span>
+      <h1 class="page-hero-title">大村みなみプロを応援します！</h1>
+      <p class="page-hero-sub">
+        2026年4月より、大村みなみプロのスポンサー契約を締結いたしました。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sponsor-hero-grid">
+        <div class="card sponsor-main-photo">
+          <Image src={mainImg} alt="大村みなみプロ" width={1200} quality={85} />
+        </div>
+
+        <div class="sponsor-copy">
+          <span class="eyebrow">Sponsor Message</span>
+          <h2 class="section-title">
+            JLPGAプロテスト合格へ。<br />
+            大村みなみプロの挑戦を応援。
+          </h2>
+          <p class="section-lead">
+            2026年4月より、大村みなみプロのスポンサー契約を締結いたしました。大村プロは、JLPGAプロテスト合格に向けて日々練習に励んでいます。皆様もぜひ、大村プロへの熱い応援をよろしくお願いいたします！
+          </p>
+
+          <div class="card profile-box">
+            <dl class="omura-dl">
+              {
+                omuraProfile.map((row) => (
+                  <div>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+
+          <a
+            href={siteConfig.social.omuraInstagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary ig-btn"
+          >
+            大村みなみプロ 公式Instagram ({siteConfig.social.omuraInstagram.handle}) ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Photo Gallery</span>
+        <h2 class="section-title">ギャラリー</h2>
+      </div>
+
+      <div class="play-row">
+        <div class="card gallery-card">
+          <Image src={play1Img} alt="大村みなみプロ プレー写真 1" width={900} quality={84} />
+        </div>
+        <div class="card gallery-card">
+          <Image src={play2Img} alt="大村みなみプロ プレー写真 2" width={900} quality={84} />
+        </div>
+      </div>
+
+      <div class="portrait-row">
+        <div class="card gallery-card">
+          <Image src={portraitImg} alt="大村みなみプロ ポートレート" width={720} quality={84} />
+        </div>
+        <div class="stack-col">
+          <div class="card gallery-card">
+            <Image src={wbLogoImg} alt="WHITE BASE ロゴ" width={720} quality={84} />
+          </div>
+          <div class="card gallery-card">
+            <Image src={squareImg} alt="大村みなみプロ スナップ" width={720} quality={84} />
+          </div>
+        </div>
+        <div class="card gallery-card">
+          <Image src={actionImg} alt="大村みなみプロ アクション" width={720} quality={84} />
+        </div>
+      </div>
+
+      <div class="back-row">
+        <a href="/" class="btn btn-cyan">ホームに戻る</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-top {
+    object-position: center 22%;
+  }
+
+  .sponsor-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .sponsor-main-photo {
+    overflow: hidden;
+  }
+
+  .profile-box {
+    margin-top: 1.5rem;
+    padding: 0.5rem 1.35rem;
+  }
+
+  .omura-dl {
+    margin: 0;
+  }
+
+  .omura-dl div {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .omura-dl div:last-child {
+    border-bottom: none;
+  }
+
+  .omura-dl dt {
+    font-weight: 700;
+    color: var(--brand-navy);
+    font-size: 0.9rem;
+  }
+
+  .omura-dl dd {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .ig-btn {
+    margin-top: 1.5rem;
+  }
+
+  .play-row {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .portrait-row {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .stack-col {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .gallery-card {
+    overflow: hidden;
+  }
+
+  .back-row {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .sponsor-hero-grid,
+    .play-row,
+    .portrait-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

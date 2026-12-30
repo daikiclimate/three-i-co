@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { companyProfileRows } from '../data/site';
+
+import heroImg from '../assets/images/hero-cars.jpg';
+import bannerThreeCars from '../assets/images/banner-three-cars.jpg';
+---
+
+<BaseLayout
+  title="会社概要 | 株式会社スリーアイカンパニー"
+  description="埼玉県春日部市の株式会社スリーアイカンパニーの会社概要。代表取締役 白井貴之、2013年創業、中古車・事故車買取販売およびスポーツ施設運営。"
+  currentPath="/company/"
+  breadcrumbs={[
+    { name: 'ホーム', path: '/' },
+    { name: '会社概要', path: '/company/' },
+  ]}
+>
+  <section class="page-hero">
+    <Image src={heroImg} alt="" width={1600} quality={80} class="page-hero-bg" />
+    <div class="container page-hero-inner">
+      <span class="eyebrow">Company Profile</span>
+      <h1 class="page-hero-title">会社概要</h1>
+      <p class="page-hero-sub">
+        株式会社スリーアイカンパニーの基本情報・許認可・加盟オークションのご案内です。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="card profile-card">
+        <dl class="profile-list">
+          {
+            companyProfileRows.map((row) => (
+              <div class="profile-row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="banner-box card">
+        <Image
+          src={bannerThreeCars}
+          alt="株式会社スリーアイカンパニー"
+          width={1200}
+          quality={84}
+        />
+      </div>
+
+      <div class="back-row">
+        <a href="/" class="btn btn-cyan">ホームに戻る</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .profile-card {
+    overflow: hidden;
+  }
+
+  .profile-list {
+    margin: 0;
+  }
+
+  .profile-row {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .profile-row:last-child {
+    border-bottom: none;
+  }
+
+  .profile-row dt {
+    padding: 1.1rem 1.35rem;
+    background-color: var(--bg-subtle);
+    font-weight: 700;
+    color: var(--brand-navy);
+    font-size: 0.92rem;
+  }
+
+  .profile-row dd {
+    margin: 0;
+    padding: 1.1rem 1.35rem;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+
+  .banner-box {
+    margin-top: 2.5rem;
+    overflow: hidden;
+  }
+
+  .back-row {
+    margin-top: 2.25rem;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .profile-row {
+      grid-template-columns: 1fr;
+    }
+
+    .profile-row dt {
+      padding-bottom: 0.45rem;
+    }
+
+    .profile-row dd {
+      padding-top: 0.45rem;
+    }
+  }
+</style>

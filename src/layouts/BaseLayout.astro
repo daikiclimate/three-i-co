@@ -1,0 +1,120 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/site';
+
+interface BreadcrumbItem {
+  name: string;
+  path?: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+  showContactCTA?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = siteConfig.siteTitle,
+  description = siteConfig.description,
+  currentPath = '/',
+  showContactCTA = true,
+  breadcrumbs,
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl = new URL(currentPath, Astro.site);
+const siteOrigin = new URL('/', Astro.site).href;
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': new URL('/#organization', Astro.site).href,
+  name: siteConfig.companyName,
+  alternateName: siteConfig.brandEn,
+  description: siteConfig.description,
+  url: siteOrigin,
+  telephone: siteConfig.phoneDisplay,
+  email: siteConfig.email,
+  image: new URL('/ogp.jpg', Astro.site).href,
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: '344-0063',
+    addressRegion: '埼玉県',
+    addressLocality: '春日部市',
+    streetAddress: '緑町4-3-10',
+    addressCountry: 'JP',
+  },
+  foundingDate: '2013-07-03',
+};
+
+const breadcrumbSchema =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          ...(item.path ? { item: new URL(item.path, Astro.site).href } : {}),
+        })),
+      }
+    : null;
+
+const extraSchemas = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+
+const jsonLdList = [
+  localBusinessSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...extraSchemas,
+];
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={siteConfig.companyName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:image" content={new URL('/ogp.jpg', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href={canonicalUrl.href} />
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Header currentPath={currentPath} />
+    <main>
+      <slot />
+    </main>
+    {showContactCTA && <ContactCTA />}
+    <Footer />
+  </body>
+</html>

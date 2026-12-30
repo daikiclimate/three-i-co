@@ -1,0 +1,535 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { purchaseCategories, siteConfig } from '../data/site';
+
+import heroImg from '../assets/images/hero-cars.jpg';
+import bannerThreeCars from '../assets/images/banner-three-cars.jpg';
+import whiteBaseSign from '../assets/images/white-base-sign.jpg';
+import omuraMain from '../assets/images/omura-main.jpg';
+
+const quickMenus = [
+  {
+    en: 'ACCESS',
+    title: 'アクセス',
+    desc: '所在地・地図・お電話のご案内',
+    href: '/access/',
+  },
+  {
+    en: 'CONTACT',
+    title: 'お問合せ・査定依頼',
+    desc: 'メール・お電話での査定ご相談',
+    href: '/contact/',
+  },
+  {
+    en: 'COMPANY',
+    title: '会社概要',
+    desc: '株式会社スリーアイカンパニーについて',
+    href: '/company/',
+  },
+  {
+    en: 'SNS',
+    title: 'SNSのご紹介',
+    desc: 'Instagram / Facebook 公式アカウント',
+    href: '/sns/',
+  },
+  {
+    en: 'GOLF',
+    title: '室内ゴルフ練習場 WHITE BASE',
+    desc: '完全会員制インドアゴルフ練習場',
+    href: '/white-base/',
+  },
+  {
+    en: 'SPONSOR',
+    title: '大村みなみプロを応援',
+    desc: 'スポンサー契約・プロフィール紹介',
+    href: '/omura-minami/',
+  },
+] as const;
+---
+
+<BaseLayout currentPath="/">
+  <!-- Hero -->
+  <section class="hero">
+    <Image
+      src={heroImg}
+      alt="青空と芝生の上に並ぶ3台のミニカー（株式会社スリーアイカンパニー）"
+      width={2000}
+      quality={84}
+      class="hero-img"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim"></div>
+    <div class="hero-content container">
+      <div class="hero-badges">
+        <span class="hero-pill">埼玉県春日部市</span>
+        <span class="hero-subpill">2013年創業 / 古物商許可 第431260029192号</span>
+      </div>
+      <h1 class="hero-title">
+        中古車・事故車・不動車<br />
+        どのような状態の車でも<br class="sp-only" />買取いたします。
+      </h1>
+      <p class="hero-lead">
+        株式会社スリーアイカンパニーは、ディーラーで下取りがつかなかったお車や動かないお車も丁寧に査定いたします。まずはお気軽にご相談ください。
+      </p>
+      <div class="hero-actions">
+        <a href="/contact/" class="btn btn-primary">査定・お問合せはこちら</a>
+        <a href="/company/" class="btn btn-cyan">会社概要を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Assessment -->
+  <section class="section">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <span class="eyebrow">Car Assessment</span>
+          <h2 class="section-title">
+            ディーラーで下取りしてもらえなかった車でも、価値があります。
+          </h2>
+          <p class="section-lead">
+            株式会社スリーアイカンパニーでは、全国の廃車買い取り業者のネットワークを通じて、部品などの再利用を行います。そのため、動かない車や事故車でもしっかりと価値を見出し、査定いたします。
+          </p>
+          <p class="intro-note">
+            時間が経つと税金の還付も少なくなりますので、素早く処分するのがコツです。手続きは簡単に行えますので、まずはお気軽に査定をご依頼ください。
+          </p>
+        </div>
+        <div class="intro-visual card">
+          <Image
+            src={bannerThreeCars}
+            alt="スリーアイカンパニー 3台の車モチーフバナー"
+            width={1200}
+            quality={84}
+            class="intro-banner-img"
+          />
+          <div class="intro-visual-caption">
+            <p class="intro-visual-title">どのような状態の車でもまずはお問合せを</p>
+            <p class="intro-visual-sub">
+              TEL <a href={siteConfig.phoneHref}>{siteConfig.phoneDisplay}</a> ／ MAIL{' '}
+              <a href={siteConfig.emailHref}>{siteConfig.email}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Purchase Categories -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Buyback Targets</span>
+        <h2 class="section-title">買取・査定の対象車両</h2>
+        <p class="section-lead">
+          乗用車から事故車・不動車、トラックや二輪車まで幅広く対応しています。
+        </p>
+      </div>
+
+      <div class="targets-grid">
+        {
+          purchaseCategories.map((cat, idx) => (
+            <article class="card target-card">
+              <span class="target-num">0{idx + 1}</span>
+              <h3 class="target-title">{cat.title}</h3>
+              <p class="target-desc">{cat.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links (Preserving original 6-button hub) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Contents</span>
+        <h2 class="section-title">ご案内メニュー</h2>
+      </div>
+      <div class="menu-grid">
+        {
+          quickMenus.map((m) => (
+            <a href={m.href} class="card menu-card">
+              <span class="menu-en">{m.en}</span>
+              <h3 class="menu-title">{m.title}</h3>
+              <p class="menu-desc">{m.desc}</p>
+              <span class="menu-arrow">詳しく見る →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Golf & Sponsor Highlights -->
+  <section class="section section-mint">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Sports &amp; Facility</span>
+        <h2 class="section-title">スポーツ施設運営・スポンサー活動</h2>
+        <p class="section-lead">
+          自動車流通事業に加え、ゴルフを中心とするスポーツ施設「WHITE BASE」の運営やプロゴルファーの応援を行っています。
+        </p>
+      </div>
+
+      <div class="topics-grid">
+        <article class="card topic-card">
+          <div class="topic-media">
+            <Image
+              src={whiteBaseSign}
+              alt="完全会員制 室内ゴルフ練習場 WHITE BASE"
+              width={900}
+              quality={82}
+              class="topic-img"
+            />
+          </div>
+          <div class="topic-body">
+            <span class="topic-badge">完全会員制 室内ゴルフ練習場</span>
+            <h3 class="topic-title">WHITE BASE（ホワイトベース）</h3>
+            <p class="topic-desc">
+              株式会社スリーアイカンパニーが運営する完全会員制のインドアゴルフ練習場。GCクワットやGolfboyでデータ分析・スイングチェック、シミュレーションゴルフも楽しめます。
+            </p>
+            <a href="/white-base/" class="btn btn-green topic-btn">WHITE BASE 詳細を見る</a>
+          </div>
+        </article>
+
+        <article class="card topic-card">
+          <div class="topic-media">
+            <Image
+              src={omuraMain}
+              alt="大村みなみプロ"
+              width={900}
+              quality={82}
+              class="topic-img topic-img-top"
+            />
+          </div>
+          <div class="topic-body">
+            <span class="topic-badge">スポンサー契約</span>
+            <h3 class="topic-title">大村みなみプロを応援します！</h3>
+            <p class="topic-desc">
+              2026年4月よりスポンサー契約を締結。JLPGAプロテスト合格に向けて日々練習に励む大村みなみプロを、皆様とともに全力で応援しています。
+            </p>
+            <a href="/omura-minami/" class="btn btn-cyan topic-btn">応援ページを見る</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: clamp(500px, 72vh, 640px);
+    display: flex;
+    align-items: center;
+    padding-top: calc(var(--header-height) + 2.5rem);
+    padding-bottom: 3.5rem;
+    overflow: hidden;
+    background-color: #cde3f5;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right bottom;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.85) 45%,
+      rgba(255, 255, 255, 0.25) 78%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    background-color: var(--accent-green);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .hero-subpill {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--brand-navy);
+  }
+
+  .hero-title {
+    margin-top: 1.15rem;
+    max-width: 680px;
+    font-size: clamp(1.8rem, 3.8vw, 2.85rem);
+    line-height: 1.35;
+    color: var(--brand-navy);
+  }
+
+  .sp-only {
+    display: none;
+  }
+
+  .hero-lead {
+    margin-top: 1.1rem;
+    max-width: 560px;
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.85;
+  }
+
+  .hero-actions {
+    margin-top: 1.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .intro-note {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--accent-cyan);
+    background-color: var(--bg-subtle);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+
+  .intro-visual {
+    overflow: hidden;
+  }
+
+  .intro-banner-img {
+    width: 100%;
+    height: auto;
+  }
+
+  .intro-visual-caption {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .intro-visual-title {
+    font-weight: 700;
+    color: var(--brand-navy);
+    font-size: 0.98rem;
+  }
+
+  .intro-visual-sub {
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .intro-visual-sub a {
+    color: var(--brand-blue);
+    font-weight: 700;
+  }
+
+  .section-head {
+    max-width: 720px;
+  }
+
+  .targets-grid {
+    margin-top: 2.25rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .target-card {
+    padding: 1.5rem;
+    border-top: 3px solid var(--accent-cyan);
+  }
+
+  .target-num {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent-green-strong);
+    letter-spacing: 0.12em;
+  }
+
+  .target-title {
+    margin-top: 0.45rem;
+    font-size: 1.05rem;
+    color: var(--brand-navy);
+  }
+
+  .target-desc {
+    margin-top: 0.65rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .menu-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .menu-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    border-left: 4px solid var(--accent-cyan);
+  }
+
+  .menu-card:hover {
+    border-color: var(--brand-blue);
+    transform: translateY(-3px);
+  }
+
+  .menu-en {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-green-strong);
+  }
+
+  .menu-title {
+    margin-top: 0.35rem;
+    font-size: 1.12rem;
+    color: var(--brand-navy);
+  }
+
+  .menu-desc {
+    margin-top: 0.45rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .menu-arrow {
+    margin-top: 1rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--brand-blue);
+  }
+
+  .topics-grid {
+    margin-top: 2.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .topic-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topic-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #e2e8f0;
+  }
+
+  .topic-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .topic-img-top {
+    object-position: center 20%;
+  }
+
+  .topic-body {
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .topic-badge {
+    align-self: flex-start;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--bg-subtle);
+    color: var(--brand-blue);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .topic-title {
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+    color: var(--brand-navy);
+  }
+
+  .topic-desc {
+    margin-top: 0.65rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .topic-btn {
+    margin-top: 1.25rem;
+    align-self: flex-start;
+  }
+
+  @media (max-width: 980px) {
+    .targets-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .menu-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.86) 65%,
+        rgba(255, 255, 255, 0.55) 100%
+      );
+    }
+    .sp-only {
+      display: inline;
+    }
+    .intro-grid,
+    .topics-grid,
+    .targets-grid,
+    .menu-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

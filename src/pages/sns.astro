@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+
+import heroImg from '../assets/images/hero-cars.jpg';
+import qrInstagram from '../assets/images/qr-instagram.png';
+import qrFacebook from '../assets/images/qr-facebook.jpg';
+---
+
+<BaseLayout
+  title="SNSのご紹介 | 株式会社スリーアイカンパニー"
+  description="株式会社スリーアイカンパニーの公式Instagram・Facebookアカウントのご案内。"
+  currentPath="/sns/"
+  breadcrumbs={[
+    { name: 'ホーム', path: '/' },
+    { name: 'SNSのご紹介', path: '/sns/' },
+  ]}
+>
+  <section class="page-hero">
+    <Image src={heroImg} alt="" width={1600} quality={80} class="page-hero-bg" />
+    <div class="container page-hero-inner">
+      <span class="eyebrow">Official SNS</span>
+      <h1 class="page-hero-title">SNSのご紹介</h1>
+      <p class="page-hero-sub">
+        (株)スリーアイカンパニーではSNSを公開しています。良ければフォロー＆いいねをお願いします。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="sns-grid">
+        <article class="card sns-card">
+          <span class="sns-tag">INSTAGRAM</span>
+          <h2 class="sns-title">Instagram</h2>
+          <p class="sns-handle">{siteConfig.social.instagram.handle}</p>
+          <a
+            href={siteConfig.social.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="qr-wrap"
+          >
+            <Image src={qrInstagram} alt="公式Instagram QRコード" width={220} />
+          </a>
+          <a
+            href={siteConfig.social.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary sns-btn"
+          >
+            Instagramを開く ↗
+          </a>
+        </article>
+
+        <article class="card sns-card">
+          <span class="sns-tag">FACEBOOK</span>
+          <h2 class="sns-title">Facebook</h2>
+          <p class="sns-handle">{siteConfig.social.facebook.name}</p>
+          <a
+            href={siteConfig.social.facebook.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="qr-wrap"
+          >
+            <Image src={qrFacebook} alt="公式Facebook QRコード" width={220} />
+          </a>
+          <a
+            href={siteConfig.social.facebook.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-cyan sns-btn"
+          >
+            Facebookを開く ↗
+          </a>
+        </article>
+      </div>
+
+      <div class="back-row">
+        <a href="/" class="btn btn-cyan">ホームに戻る</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sns-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .sns-card {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sns-tag {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--accent-green-strong);
+  }
+
+  .sns-title {
+    margin-top: 0.45rem;
+    font-size: 1.35rem;
+    color: var(--brand-navy);
+  }
+
+  .sns-handle {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .qr-wrap {
+    margin-top: 1.25rem;
+    padding: 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+  }
+
+  .qr-wrap img {
+    width: 190px;
+    height: auto;
+  }
+
+  .sns-btn {
+    margin-top: 1.5rem;
+    width: 100%;
+    max-width: 240px;
+  }
+
+  .back-row {
+    margin-top: 2.25rem;
+    text-align: center;
+  }
+
+  @media (max-width: 680px) {
+    .sns-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

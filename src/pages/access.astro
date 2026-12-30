@@ -1,0 +1,187 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+
+import heroImg from '../assets/images/hero-cars.jpg';
+import qrAccess from '../assets/images/qr-access.png';
+import bannerThreeCars from '../assets/images/banner-three-cars.jpg';
+---
+
+<BaseLayout
+  title="アクセス | 株式会社スリーアイカンパニー"
+  description="株式会社スリーアイカンパニーへのアクセス情報。埼玉県春日部市緑町4-3-10、電話番号 048-797-8663。"
+  currentPath="/access/"
+  breadcrumbs={[
+    { name: 'ホーム', path: '/' },
+    { name: 'アクセス', path: '/access/' },
+  ]}
+>
+  <section class="page-hero">
+    <Image src={heroImg} alt="" width={1600} quality={80} class="page-hero-bg" />
+    <div class="container page-hero-inner">
+      <span class="eyebrow">Access</span>
+      <h1 class="page-hero-title">アクセス</h1>
+      <p class="page-hero-sub">
+        所在地・電話番号・Google Maps のご案内です。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="access-grid">
+        <div class="card access-info-card">
+          <span class="eyebrow">Location</span>
+          <h2 class="access-name">{siteConfig.companyName}</h2>
+          <dl class="access-dl">
+            <div>
+              <dt>所在地</dt>
+              <dd>
+                {siteConfig.postalCode}<br />
+                {siteConfig.address}
+              </dd>
+            </div>
+            <div>
+              <dt>電話番号</dt>
+              <dd>
+                <a href={siteConfig.phoneHref} class="phone-link">{siteConfig.phoneDisplay}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>室内ゴルフ練習場 WHITE BASE</dt>
+              <dd>{siteConfig.whiteBaseAddress}</dd>
+            </div>
+          </dl>
+          <a
+            href={siteConfig.mapQueryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary map-btn"
+          >
+            Google Mapsで開く ↗
+          </a>
+        </div>
+
+        <div class="card qr-card">
+          <Image src={qrAccess} alt="アクセス用QRコード" width={220} class="qr-img" />
+          <p class="qr-caption">スマートフォンで地図・店舗情報を開けます</p>
+        </div>
+      </div>
+
+      <div class="card map-frame-card">
+        <iframe
+          title="株式会社スリーアイカンパニー 地図"
+          src={siteConfig.mapEmbedUrl}
+          width="100%"
+          height="420"
+          style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="banner-box card">
+        <Image src={bannerThreeCars} alt="株式会社スリーアイカンパニー" width={1200} quality={84} />
+      </div>
+
+      <div class="back-row">
+        <a href="/" class="btn btn-cyan">ホームに戻る</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .access-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .access-info-card {
+    padding: 1.85rem;
+  }
+
+  .access-name {
+    margin-top: 0.5rem;
+    font-size: 1.3rem;
+    color: var(--brand-navy);
+  }
+
+  .access-dl {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .access-dl dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .access-dl dd {
+    margin: 0.2rem 0 0;
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .phone-link {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--brand-blue);
+  }
+
+  .map-btn {
+    margin-top: 1.5rem;
+  }
+
+  .qr-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .qr-img {
+    width: 180px;
+    height: auto;
+  }
+
+  .qr-caption {
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .map-frame-card {
+    margin-top: 1.75rem;
+    overflow: hidden;
+  }
+
+  .map-frame-card iframe {
+    display: block;
+  }
+
+  .banner-box {
+    margin-top: 2rem;
+    overflow: hidden;
+  }
+
+  .back-row {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .access-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
